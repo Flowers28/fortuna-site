@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Предсказание на сегодня</title>
+
+    <!-- Yandex Metrika (СЧЁТЧИК ПОСЕТИТЕЛЕЙ) -->
+    <script>
+        (function(m, e, t, r, i, k, a) {
+            m[i] = m[i] || function() { (m[i].a = m[i].a || []).push(arguments) };
+            m[i].l = 1 * new Date();
+            k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k,
+                a)
+        })
+        (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+        ym(99999999, "init", {
+            clickmap: true,
+            trackLinks: true,
+            accurateTrackBounce: true,
+            webvisor: true
+        });
+    </script>
+    <noscript>
+        <div><img src="https://mc.yandex.ru/watch/99999999" style="position:absolute; left:-9999px;" alt="" /></div>
+    </noscript>
+
+    <style>
+        /* === ОСНОВНОЙ СТИЛЬ === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 30% 10%, #1a0b2e, #0b0e1a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* === АНИМИРОВАННЫЕ ЗВЁЗДЫ === */
+        #stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite alternate ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0% {
+                opacity: 0.2;
+                transform: scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1.4);
+            }
+        }
+
+        .card {
+            position: relative;
+            z-index: 1;
+            max-width: 580px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-radius: 56px;
+            padding: 40px 30px 32px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.9);
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(138, 43, 226, 0.15);
+            padding: 6px 24px;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            color: #b388ff;
+            letter-spacing: 2px;
+            border: 1px solid rgba(138, 43, 226, 0.1);
+        }
+
+        h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #b388ff, #ff6b9d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 8px 0 4px;
+        }
+
+        .sub {
+            color: #9ca3af;
+            margin-bottom: 28px;
+            font-size: 0.95rem;
+        }
+
+        .fortune-box {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 40px;
+            padding: 28px 16px 24px;
+            min-height: 260px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: 0.4s;
+            margin-bottom: 20px;
+        }
+
+        .fortune-emoji {
+            font-size: 4.8rem;
+            margin-bottom: 6px;
+            transition: 0.3s;
+        }
+
+        .fortune-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #b388ff;
+            margin-bottom: 6px;
+            min-height: 28px;
+        }
+
+        .fortune-text {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            color: #e5e7eb;
+            max-width: 400px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+        }
+
+        .fortune-advice {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background: rgba(255, 215, 0, 0.04);
+            border-radius: 60px;
+            font-size: 0.9rem;
+            color: #f7b731;
+            border-left: 2px solid #f7b731;
+            min-height: 40px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            background: linear-gradient(135deg, #b388ff, #ff6b9d);
+            color: #fff;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 8px 30px rgba(179, 136, 255, 0.2);
+            margin-bottom: 12px;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 40px rgba(179, 136, 255, 0.4);
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            background: transparent;
+            color: #9ca3af;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.03);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .share-row {
+            display: none;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .share-row.show {
+            display: flex;
+        }
+
+        .share-btn {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 10px 22px;
+            border-radius: 60px;
+            text-decoration: none;
+            color: #d1d5db;
+            font-weight: 500;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: 0.3s;
+        }
+
+        .share-btn:hover {
+            background: rgba(179, 136, 255, 0.08);
+            border-color: rgba(179, 136, 255, 0.15);
+        }
+
+        .footer-note {
+            margin-top: 22px;
+            font-size: 0.7rem;
+            color: #4b5563;
+        }
+
+        .counter {
+            color: #b388ff;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.04);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeSlide 0.5s ease;
+        }
+
+        /* === РЕКЛАМНЫЙ БЛОК (чистый, без надписей) === */
+        .ad-block {
+            margin-top: 20px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 20px;
+            border: 1px dashed rgba(255, 255, 255, 0.04);
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ad-block-placeholder {
+            color: #444;
+            font-size: 0.7rem;
+            text-align: center;
+        }
+
+        /* === АВТО-ШЕРИНГ (всплывашка) === */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(16px);
+            padding: 16px 28px;
+            border-radius: 40px;
+            color: #fff;
+            font-size: 0.95rem;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            z-index: 999;
+            opacity: 0;
+            transition: opacity 0.5s ease, transform 0.4s ease;
+            transform: translateX(-50%) translateY(20px);
+            pointer-events: none;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+            pointer-events: auto;
+        }
+
+        .toast a {
+            color: #b388ff;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 28px 16px 24px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .fortune-emoji {
+                font-size: 3.6rem;
+            }
+            .fortune-text {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ЗВЁЗДНОЕ НЕБО -->
+    <div id="stars"></div>
+
+    <!-- ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ (АВТО-ШЕРИНГ) -->
+    <div class="toast" id="toast">
+        🔥 <span id="toastText">Поделись предсказанием с другом!</span>
+        <a href="#" id="toastLink" target="_blank">📤 Отправить</a>
+    </div>
+
+    <div class="card">
+        <span class="badge">🔮 МАГИЯ</span>
+        <h1>Твоё предсказание</h1>
+        <p class="sub">Нажми на кнопку — узнай, что готовит тебе судьба</p>
+
+        <div class="fortune-box" id="fortuneBox">
+            <div class="fortune-emoji" id="fortuneEmoji">🔮</div>
+            <div class="fortune-title" id="fortuneTitle">Твоя судьба</div>
+            <div class="fortune-text" id="fortuneText">Нажми «Узнать» и открой тайну</div>
+            <div class="fortune-advice" id="fortuneAdvice">✨ Совет появится здесь</div>
+        </div>
+
+        <button class="btn-primary pulse" id="fortuneBtn">✨ Узнать предсказание</button>
+        <button class="btn-secondary" id="shareBtn">📤 Поделиться с друзьями</button>
+
+        <div class="share-row" id="shareRow">
+            <a href="#" class="share-btn" id="shareVk">📱 VK</a>
+            <a href="#" class="share-btn" id="shareTg">✈️ Telegram</a>
+            <a href="#" class="share-btn" id="shareWhatsapp">💬 WhatsApp</a>
+            <a href="#" class="share-btn" id="shareCopy">📋 Копировать</a>
+        </div>
+
+        <!-- РЕКЛАМНЫЙ БЛОК (чистый, готов под вставку кода РСЯ) -->
+        <div class="ad-block" id="adBlock">
+            <div class="ad-block-placeholder">
+                ⚡ Здесь будет рекламный блок
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <span class="counter">👁️ Просмотров сегодня: <span id="viewCounter">0</span></span>
+            <br>
+            ⚡ 50 000+ предсказаний сегодня • Присоединяйся!
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // 1. ГЕНЕРАТОР ЗВЁЗД
+        // ============================================================
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 120; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.width = (Math.random() * 4 + 1) + 'px';
+            star.style.height = star.style.width;
+            star.style.animationDelay = (Math.random() * 3) + 's';
+            star.style.animationDuration = (Math.random() * 3 + 1.5) + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // ============================================================
+        // 2. СЧЁТЧИК ПОСЕТИТЕЛЕЙ (ЛОКАЛЬНЫЙ)
+        // ============================================================
+        let views = parseInt(localStorage.getItem('fortuneViews') || '0');
+        views++;
+        localStorage.setItem('fortuneViews', views);
+        document.getElementById('viewCounter').textContent = views;
+
+        // ============================================================
+        // 3. 50+ ПРЕДСКАЗАНИЙ
+        // ============================================================
+        const fortunes = [{
+            emoji: '🌟',
+            title: 'Звёздный час',
+            text: 'Сегодня ты будешь в центре внимания. Кто-то заметит твой талант!',
+            advice: '💡 Не бойся показаться смешным — действуй!'
+        }, {
+            emoji: '🌈',
+            title: 'Радуга удачи',
+            text: 'Фортуна на твоей стороне. День принесёт приятные сюрпризы.',
+            advice: '📝 Запиши свои идеи — они пригодятся'
+        }, {
+            emoji: '⚡',
+            title: 'Энергия',
+            text: 'Сегодня ты переполнен силой. Сделай то, что давно откладывал.',
+            advice: '🏃‍♂️ Движение — это жизнь, начни с малого'
+        }, {
+            emoji: '🍀',
+            title: 'Удача',
+            text: 'Тебе повезёт в мелочах. Улыбнись незнакомцу — это изменит день.',
+            advice: '🤝 Помоги кому-то безвозмездно'
+        }, {
+            emoji: '🧠',
+            title: 'Мудрость',
+            text: 'Сегодня ты найдёшь ответ на давний вопрос. Прислушайся к интуиции.',
+            advice: '📚 Прочитай 10 страниц книги'
+        }, {
+            emoji: '💎',
+            title: 'Ценность',
+            text: 'Кто-то оценит тебя по достоинству. Не обесценивай свои таланты.',
+            advice: '🌟 Напомни себе, что ты уникален'
+        }, {
+            emoji: '🌙',
+            title: 'Таинственность',
+            text: 'Вечер принесёт неожиданное известие. Будь готов к сюрпризам.',
+            advice: '🕯️ Сделай то, что давно хотел, но боялся'
+        }, {
+            emoji: '🔥',
+            title: 'Огонь страсти',
+            text: 'Сегодня твои желания сбудутся. Загадай загадай желание!',
+            advice: '💪 Начни с маленького шага'
+        }, {
+            emoji: '🌸',
+            title: 'Цветение',
+            text: 'День подходит для новых знакомств. Будь открыт миру.',
+            advice: '📞 Позвони старому другу'
+        }, {
+            emoji: '🎯',
+            title: 'Цель близка',
+            text: 'Ты на верном пути. Не сбавляй оборотов!',
+            advice: '📋 Составь список дел на неделю'
+        }, {
+            emoji: '🦋',
+            title: 'Преображение',
+            text: 'Сегодняшний день изменит твоё мышление. Будь готов к трансформации.',
+            advice: '✍️ Запиши 3 вещи, за которые ты благодарен'
+        }, {
+            emoji: '🌟',
+            title: 'Ты — звезда!',
+            text: 'Сегодня ты будешь сиять. Улыбайся всем вокруг.',
+            advice: '📱 Сделай фото и отправь близким'
+        }, {
+            emoji: '🌊',
+            title: 'Поток',
+            text: 'Отпусти контроль — события будут развиваться сами собой.',
+            advice: '🧘‍♂️ Устрой себе 5 минут покоя'
+        }, {
+            emoji: '🔑',
+            title: 'Ключ к успеху',
+            text: 'Ты найдёшь решение проблемы, которая давно мучает.',
+            advice: '🧠 Подумай нестандартно'
+        }, {
+            emoji: '💫',
+            title: 'Вдохновение',
+            text: 'Сегодня к тебе придёт гениальная мысль. Запиши её!',
+            advice: '📓 Носи блокнот с собой'
+        }, {
+            emoji: '🌺',
+            title: 'Красота вокруг',
+            text: 'Обрати внимание на мелочи — они принесут радость.',
+            advice: '☕ Выпей любимый напиток'
+        }, {
+            emoji: '🚀',
+            title: 'Взлёт',
+            text: 'День открывает новые возможности. Действуй смело!',
+            advice: '🎯 Поставь цель на сегодня'
+        }, {
+            emoji: '🎵',
+            title: 'Музыка души',
+            text: 'Сегодня ты услышишь то, что давно хотел услышать.',
+            advice: '🎧 Включи любимый плейлист'
+        }, {
+            emoji: '✨',
+            title: 'Магия момента',
+            text: 'Этот день запомнится надолго. Наслаждайся каждой минутой.',
+            advice: '📸 Запечатлей этот момент'
+        }, {
+            emoji: '🌄',
+            title: 'Новый рассвет',
+            text: 'Начинай всё с чистого листа. Прошлое — оставь в прошлом.',
+            advice: '🗑️ Избавься от ненужных вещей'
+        }, {
+            emoji: '💖',
+            title: 'Любовь в воздухе',
+            text: 'Кто-то думает о тебе. Возможно, приятное сообщение уже в пути.',
+            advice: '❤️ Отправь доброе слово близкому'
+        }, {
+            emoji: '👑',
+            title: 'Королевский день',
+            text: 'Сегодня ты чувствуешь себя уверенно. Это твой звёздный час!',
+            advice: '👔 Оденься так, как давно хотел'
+        }, {
+            emoji: '🌿',
+            title: 'Гармония',
+            text: 'Найди время для природы — она восстановит твои силы.',
+            advice: '🌳 Прогуляйся 15 минут на свежем воздухе'
+        }, {
+            emoji: '🎁',
+            title: 'Сюрприз',
+            text: 'Сегодня тебя ждёт подарок судьбы. Открой его с радостью.',
+            advice: '😊 Улыбнись даже если не хочется'
+        }, {
+            emoji: '🧘',
+            title: 'Спокойствие',
+            text: 'Всё будет хорошо. Просто доверься потоку жизни.',
+            advice: '🕯️ Зажги свечу и посиди в тишине'
+        }, {
+            emoji: '📈',
+            title: 'Рост',
+            text: 'Ты готов к новому вызову. Принимай его с благодарностью.',
+            advice: '📚 Начни учить что-то новое сегодня'
+        }, {
+            emoji: '🎭',
+            title: 'Перемены',
+            text: 'День принесёт неожиданные повороты. Встречай их с интересом.',
+            advice: '🎪 Попробуй что-то новое сегодня'
+        }, {
+            emoji: '💪',
+            title: 'Сила духа',
+            text: 'Ты сильнее, чем кажешься. Не сдавайся перед трудностями.',
+            advice: '🏋️ Сделай 10 отжиманий или приседаний'
+        }, {
+            emoji: '🎨',
+            title: 'Творчество',
+            text: 'Сегодня у тебя проснётся художник. Создай что-то красивое.',
+            advice: '✏️ Нарисуй или напиши стихотворение'
+        }, {
+            emoji: '🍀',
+            title: 'Фарт',
+            text: 'Тебе повезёт в финансовых вопросах. Ожидай приятных поступлений.',
+            advice: '💰 Проверь свои счета'
+        }, {
+            emoji: '🤝',
+            title: 'Дружба',
+            text: 'Старый друг напомнит о себе. Восстанови связь.',
+            advice: '💬 Напиши человеку, с которым давно не общался'
+        }, {
+            emoji: '🏆',
+            title: 'Победа',
+            text: 'Ты выиграешь в небольшом соревновании. Поверь в себя!',
+            advice: '🎯 Выбери одну цель и иди к ней сегодня'
+        }, {
+            emoji: '🌌',
+            title: 'Вселенная',
+            text: 'Твоя энергия притягивает удачу. Сохраняй позитивный настрой.',
+            advice: '🌟 Медитируй 3 минуты на успех'
+        }, {
+            emoji: '🎊',
+            title: 'Праздник',
+            text: 'Сегодня маленький повод для радости. Отпразднуй жизнь!',
+            advice: '🥳 Сделай себе небольшой сюрприз'
+        }, {
+            emoji: '📖',
+            title: 'История',
+            text: 'Ты напишешь красивую историю сегодняшнего дня. Запомни его.',
+            advice: '📝 Веди дневник сегодня'
+        }, {
+            emoji: '🔮',
+            title: 'Тайна',
+            text: 'Сегодня раскроется то, что было скрыто. Будь внимателен.',
+            advice: '🧐 Присмотрись к знакам вокруг'
+        }, {
+            emoji: '⭐',
+            title: 'Надежда',
+            text: 'Даже если сегодня сложно, завтра будет лучше. Держись!',
+            advice: '💫 Загадай желание на ночь'
+        }, {
+            emoji: '🌀',
+            title: 'Изменения',
+            text: 'Судьба готовит для тебя поворот. Встречай его с улыбкой.',
+            advice: '😄 Улыбнись себе в зеркало'
+        }, {
+            emoji: '🌻',
+            title: 'Солнечный свет',
+            text: 'Твоя улыбка сегодня заразительна. Дари её всем!',
+            advice: '☀️ Выйди на улицу и подставь лицо солнцу'
+        }, {
+            emoji: '🎼',
+            title: 'Мелодия дня',
+            text: 'Сегодня музыка звучит в твоей душе. Создай свой ритм.',
+            advice: '🎤 Спой любимую песню'
+        }, {
+            emoji: '🧩',
+            title: 'Головоломка',
+            text: 'Ты найдёшь решение, которое искал. Продолжай думать.',
+            advice: '🧩 Разгадай небольшую загадку'
+        }, {
+            emoji: '🌊',
+            title: 'Океан эмоций',
+            text: 'Сегодня ты будешь чувствовать всё ярко. Наслаждайся этим.',
+            advice: '💧 Набери ванну с пеной и отдохни'
+        }, {
+            emoji: '🦅',
+            title: 'Свобода',
+            text: 'Ты готов вырваться из зоны комфорта. Сделай первый шаг!',
+            advice: '🪂 Сделай что-то, что давно откладывал'
+        }, {
+            emoji: '💡',
+            title: 'Озарение',
+            text: 'Идея, которая изменит твою жизнь, придёт внезапно.',
+            advice: '📱 Запиши её сразу, не доверяй памяти'
+        }, {
+            emoji: '🌺',
+            title: 'Цветущий сад',
+            text: 'Твои начинания дадут ростки. Наберись терпения.',
+            advice: '🌱 Посади цветок или ухаживай за растением'
+        }, {
+            emoji: '🏔️',
+            title: 'Вершина',
+            text: 'Ты достигаешь новых высот. Не бойся высоты!',
+            advice: '🧗 Выйди из зоны комфорта'
+        }, {
+            emoji: '🕊️',
+            title: 'Мир',
+            text: 'Сегодня в твоей душе поселится мир и покой.',
+            advice: '🧘‍♀️ Сделай дыхательную практику'
+        }, {
+            emoji: '🎈',
+            title: 'Лёгкость',
+            text: 'Отпусти груз прошлого. Сегодня ты взлетишь!',
+            advice: '🎈 Подумай о чём-то хорошем'
+        }, {
+            emoji: '📣',
+            title: 'Признание',
+            text: 'Твои таланты заметят. Готовься к похвале!',
+            advice: '💪 Покажи себя сегодня'
+        }, {
+            emoji: '🧚',
+            title: 'Волшебство',
+            text: 'Чудеса случаются. Сегодняшний день докажет это.',
+            advice: '✨ Поверь в чудо и улыбнись'
+        }];
+
+        // ============================================================
+        // 4. ЛОГИКА РАБОТЫ
+        // ============================================================
+        const fortuneEmoji = document.getElementById('fortuneEmoji');
+        const fortuneTitle = document.getElementById('fortuneTitle');
+        const fortuneText = document.getElementById('fortuneText');
+        const fortuneAdvice = document.getElementById('fortuneAdvice');
+        const fortuneBtn = document.getElementById('fortuneBtn');
+        const shareBtn = document.getElementById('shareBtn');
+        const shareRow = document.getElementById('shareRow');
+        const shareVk = document.getElementById('shareVk');
+        const shareTg = document.getElementById('shareTg');
+        const shareWhatsapp = document.getElementById('shareWhatsapp');
+        const shareCopy = document.getElementById('shareCopy');
+        const fortuneBox = document.getElementById('fortuneBox');
+        const toast = document.getElementById('toast');
+        const toastText = document.getElementById('toastText');
+        const toastLink = document.getElementById('toastLink');
+
+        let currentFortune = null;
+        let toastTimeout = null;
+
+        function generateFortune() {
+            const randomIndex = Math.floor(Math.random() * fortunes.length);
+            const f = fortunes[randomIndex];
+            currentFortune = f;
+
+            fortuneEmoji.textContent = f.emoji;
+            fortuneTitle.textContent = f.title;
+            fortuneText.textContent = f.text;
+            fortuneAdvice.textContent = f.advice;
+
+            fortuneBox.classList.remove('fade-in');
+            void fortuneBox.offsetWidth;
+            fortuneBox.classList.add('fade-in');
+
+            shareRow.classList.add('show');
+
+            showToast(f);
+        }
+
+        function showToast(f) {
+            const shareText = encodeURIComponent(`🔮 Сегодня мне выпало: "${f.title} — ${f.text}" Попробуй и ты! 👉 `);
+            const url = encodeURIComponent(window.location.href);
+
+            toastText.textContent = `🔥 Поделись предсказанием с друзьями!`;
+            toastLink.href = `https://t.me/share/url?url=${url}&text=${shareText}`;
+            toastLink.textContent = '📤 Отправить';
+
+            toast.classList.add('show');
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 8000);
+        }
+
+        function updateShareLinks() {
+            if (!currentFortune) return;
+            const shareText = encodeURIComponent(`🔮 Сегодня мне выпало: "${currentFortune.title} — ${currentFortune.text}" Попробуй и ты! 👉 `);
+            const url = encodeURIComponent(window.location.href);
+
+            shareVk.href = `https://vk.com/share.php?url=${url}&text=${shareText}`;
+            shareTg.href = `https://t.me/share/url?url=${url}&text=${shareText}`;
+            shareWhatsapp.href = `https://api.whatsapp.com/send?text=${shareText}${url}`;
+        }
+
+        shareCopy.addEventListener('click', function(e) {
+            e.preventDefault();
+            const url = window.location.href;
+            navigator.clipboard.writeText(url).then(() => {
+                alert('🔗 Ссылка скопирована! Отправь другу.');
+            }).catch(() => {
+                const textArea = document.createElement('textarea');
+                textArea.value = url;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('🔗 Ссылка скопирована!');
+            });
+        });
+
+        fortuneBtn.addEventListener('click', generateFortune);
+        shareBtn.addEventListener('click', updateShareLinks);
+
+        toast.addEventListener('click', function() {
+            this.classList.remove('show');
+        });
+
+        window.onload = function() {
+            generateFortune();
+        };
+    </script>
+
+</body>
+</html>
